@@ -6,13 +6,13 @@ metadata:
   name: authentik-worker
   namespace: "authentik"
   labels:
-    helm.sh/chart: "authentik-2026.8.7"
+    helm.sh/chart: "authentik-2026.11.0"
     app.kubernetes.io/name: "authentik"
     app.kubernetes.io/instance: "authentik"
     app.kubernetes.io/component: "worker"
     app.kubernetes.io/managed-by: "Helm"
     app.kubernetes.io/part-of: "authentik"
-    app.kubernetes.io/version: "2026.8.7"
+    app.kubernetes.io/version: "2026.11.0"
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -24,21 +24,21 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: "authentik-2026.8.7"
+        helm.sh/chart: "authentik-2026.11.0"
         app.kubernetes.io/name: "authentik"
         app.kubernetes.io/instance: "authentik"
         app.kubernetes.io/component: "worker"
         app.kubernetes.io/managed-by: "Helm"
         app.kubernetes.io/part-of: "authentik"
-        app.kubernetes.io/version: "2026.8.7"
+        app.kubernetes.io/version: "2026.11.0"
       annotations:
-        checksum/secret: bc6e1bbdf4cecab442dee531eed6af69aed65b31d23c027ce0ecdadc0a5a403e
+        checksum/secret: aba416b66a5fea769f6117410261f36e2f4b86cc0eb8cb3aca63f78474b2d067
     spec:
       serviceAccountName: "authentik"
       terminationGracePeriodSeconds: 30
       containers:
         - name: worker
-          image: ghcr.io/goauthentik/server:2026.8.7
+          image: ghcr.io/goauthentik/server:2026.11.0
           imagePullPolicy: IfNotPresent
           args:
             - worker

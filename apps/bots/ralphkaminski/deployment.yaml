@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: ralphkaminski
-          image: ghcr.io/nasus20202/ralphkaminski:1.356.0@sha256:62279c5e01f28fd18eb970e222ea6ff85cae57e64a790bf42e7e39a25d432827
+          image: ghcr.io/nasus20202/ralphkaminski:1.358.0@sha256:2c5ed6d46b697b1e145daa089d2b8ed06148a63af0a9144063b2db7e7a09b339
           envFrom:
             - configMapRef:
                 name: ralphkaminski-cm

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: qrnroll
-          image: ghcr.io/nasus20202/qrnroll:1.1470.0@sha256:84b4ba6d0b73aa6ad6ef3aafbbfe1f19d6f8ea79b18238ad99ec03013620b3b5
+          image: ghcr.io/nasus20202/qrnroll:1.1474.0@sha256:6a204e832006a01e5e1eb4bcfaf944c0e8377386d54ec8163634885bcd1e6bf7
           ports:
             - name: http
               containerPort: 8080
@@ -53,7 +53,7 @@ spec:
     spec:
       containers:
         - name: valkey
-          image: valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
+          image: valkey/valkey:9.2.1-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
           ports:
             - containerPort: 6379
               name: valkey

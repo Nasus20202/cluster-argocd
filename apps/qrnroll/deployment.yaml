@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: qrnroll
-          image: ghcr.io/nasus20202/qrnroll:1.1512.0@sha256:ab8bd5f27b2e453a5383cc221886e4a84eb2952a4eb7de8b3b2723390c48b704
+          image: ghcr.io/nasus20202/qrnroll:1.1515.0@sha256:472e57d68ec67fa4666350f31ca6b8573833df590e3c94a48d2b3a9f09520a02
           ports:
             - name: http
               containerPort: 8080

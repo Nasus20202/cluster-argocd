@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: vodka
-          image: ghcr.io/nasus20202/vodka:1.207.0@sha256:11f517f0809e8dae4ff2e2910e50132024af3ed77aeb272541e67a90beb0feb4
+          image: ghcr.io/nasus20202/vodka:1.209.0@sha256:059aa7a23d4a474f7abf8ba1240abfb55209089679ef32f8ad23440f10e11f3d
           envFrom:
             - configMapRef:
                 name: vodka-cm

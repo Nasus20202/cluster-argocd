@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: logenz
-          image: ghcr.io/nasus20202/logenz:1.148.0@sha256:7b59839ecec4b563f28a18ea0f0728eb4f30f8d55bb1be505abc669862a2e0b9
+          image: ghcr.io/nasus20202/logenz:1.150.0@sha256:c16dcbd86c84de032c9a7e40dd65a55d38407cbe9c380cd989f7cd547f89350d
           envFrom:
             - secretRef:
                 name: logenz-secret

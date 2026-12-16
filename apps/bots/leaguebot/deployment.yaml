@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: leaguebot
-          image: ghcr.io/nasus20202/lolbot:1.289.0@sha256:f782d78b772d9ab097856004cde460a61e36a272c57cc70004cec122201bbe99
+          image: ghcr.io/nasus20202/lolbot:1.291.0@sha256:7e39ccfa05f52ac80013127ca2db449e47209483adf0ca1f6a7187ba7642a564
           envFrom:
             - secretRef:
                 name: leaguebot-secret

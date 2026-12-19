@@ -4,7 +4,7 @@
   "packageRules": [
     {
       "description": "The vchord extension image is built for one PostgreSQL major, so major upgrades of this cluster need both images changed by hand.",
-      "matchFileNames": ["apps/immich/manifests/pg-cluster-19.yaml"],
+      "matchFileNames": ["apps/immich/manifests/pg-cluster.yaml"],
       "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
       "matchUpdateTypes": ["major"],
       "enabled": false

@@ -21,21 +21,6 @@ spec:
       owner: immich
       secret:
         name: pg-immich
-      import:
-        type: microservice
-        databases:
-          - immich
-        source:
-          externalCluster: immich-postgres-19
-  externalClusters:
-    - name: immich-postgres-19
-      connectionParameters:
-        host: immich-postgres-19-rw
-        user: postgres
-        dbname: immich
-      password:
-        name: immich-postgres-19-superuser
-        key: password
   postgresql:
     shared_preload_libraries:
       - vchord

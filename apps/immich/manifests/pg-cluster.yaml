@@ -1,0 +1,45 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-postgres
+spec:
+  instances: 1
+  enableSuperuserAccess: true
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm@sha256:c98daa9274fa5da9b4f5d42a424736cd5465838f5bda218f86f3e41a8a90ce3f
+  primaryUpdateStrategy: unsupervised
+  storage:
+    size: 2.5Gi
+  resources:
+    requests:
+      cpu: 20m
+      memory: 200Mi
+    limits:
+      memory: 2Gi
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      secret:
+        name: pg-immich
+      import:
+        type: microservice
+        databases:
+          - immich
+        source:
+          externalCluster: immich-postgres-19
+  externalClusters:
+    - name: immich-postgres-19
+      connectionParameters:
+        host: immich-postgres-19-rw
+        user: postgres
+        dbname: immich
+      password:
+        name: immich-postgres-19-superuser
+        key: password
+  postgresql:
+    shared_preload_libraries:
+      - vchord
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19@sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f

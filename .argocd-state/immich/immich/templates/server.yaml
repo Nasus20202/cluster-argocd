@@ -148,7 +148,7 @@ spec:
       volumes: 
         - name: cache
           persistentVolumeClaim:
-            claimName: immich-cache-pvc
+            claimName: immich-server-cache-pvc
         - name: data
           persistentVolumeClaim:
             claimName: immich-library-pvc

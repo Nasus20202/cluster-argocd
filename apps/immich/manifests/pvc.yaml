@@ -1,8 +1,10 @@
-# Existing Longhorn volume, created before the claim was ReadWriteOnce.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: immich-library-pv
+  name: pvc-8a78318c-42f4-450a-94f3-6641cf1f6d34
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
 spec:
   accessModes: ["ReadWriteOnce"]
   capacity:
@@ -20,18 +22,6 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: longhorn
   volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: immich-library-pvc
-spec:
-  accessModes: ["ReadWriteOnce"]
-  resources:
-    requests:
-      storage: 50Gi
-  storageClassName: longhorn
-  volumeName: immich-library-pv
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

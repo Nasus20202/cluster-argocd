@@ -11,7 +11,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: vchord-update
-          image: alpine/psql:19.0@sha256:66c4bd0a2d21ab2c2eb7b40925bbc221ca1fe8c5c4719ee14dafbfd5bf5c391c
+          image: alpine/psql:19.0@sha256:5b625063bf2639ad960a26458a6741e9b93c48a081b41bf18ce7014676f4bd88
           args:
             - -c
             - "ALTER EXTENSION vchord UPDATE;"

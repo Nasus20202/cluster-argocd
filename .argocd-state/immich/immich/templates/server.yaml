@@ -128,10 +128,10 @@ spec:
             timeoutSeconds: 1
           resources:
             limits:
-              memory: 1Gi
+              memory: 1.5Gi
             requests:
               cpu: 25m
-              memory: 500Mi
+              memory: 750Mi
           startupProbe:
             failureThreshold: 30
             httpGet:

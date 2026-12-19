@@ -1,3 +1,38 @@
+# Existing Longhorn volume, created before the claim was ReadWriteOnce.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: immich-library-pv
+spec:
+  accessModes: ["ReadWriteOnce"]
+  capacity:
+    storage: 50Gi
+  claimRef:
+    name: immich-library-pvc
+    namespace: immich
+  csi:
+    driver: driver.longhorn.io
+    fsType: ext4
+    volumeHandle: pvc-8a78318c-42f4-450a-94f3-6641cf1f6d34
+    volumeAttributes:
+      numberOfReplicas: "1"
+      staleReplicaTimeout: "20"
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: immich-library-pvc
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: longhorn
+  volumeName: immich-library-pv
+---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

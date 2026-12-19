@@ -61,7 +61,7 @@ metadata:
   namespace: immich
 spec:
   revisionHistoryLimit: 3
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -88,7 +88,7 @@ spec:
           - name: DB_DATABASE_NAME
             value: immich
           - name: DB_HOSTNAME
-            value: immich-postgres-19-rw
+            value: immich-postgres-rw
           - name: DB_PASSWORD
             valueFrom:
               secretKeyRef:

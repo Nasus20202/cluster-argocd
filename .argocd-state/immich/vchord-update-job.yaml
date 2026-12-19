@@ -17,16 +17,16 @@ spec:
             - "ALTER EXTENSION vchord UPDATE;"
           env:
             - name: PGHOST
-              value: immich-postgres-rw
+              value: immich-postgres-19-rw
             - name: PGDATABASE
               value: immich
             - name: PGUSER
               valueFrom:
                 secretKeyRef:
-                  name: immich-postgres-superuser
+                  name: immich-postgres-19-superuser
                   key: username
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: immich-postgres-superuser
+                  name: immich-postgres-19-superuser
                   key: password

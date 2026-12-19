@@ -32,7 +32,7 @@ server:
   persistence:
     cache:
       enabled: true
-      existingClaim: immich-cache-pvc
+      existingClaim: immich-server-cache-pvc
       globalMounts:
         - path: /cache
   ingress:

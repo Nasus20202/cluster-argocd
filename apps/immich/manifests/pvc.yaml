@@ -1,27 +1,12 @@
 apiVersion: v1
-kind: PersistentVolume
+kind: PersistentVolumeClaim
 metadata:
-  name: pvc-8a78318c-42f4-450a-94f3-6641cf1f6d34
-  annotations:
-    argocd.argoproj.io/sync-options: Prune=false
-    argocd.argoproj.io/compare-options: IgnoreExtraneous
+  name: immich-library-pvc
 spec:
   accessModes: ["ReadWriteOnce"]
-  capacity:
-    storage: 50Gi
-  claimRef:
-    name: immich-library-pvc
-    namespace: immich
-  csi:
-    driver: driver.longhorn.io
-    fsType: ext4
-    volumeHandle: pvc-8a78318c-42f4-450a-94f3-6641cf1f6d34
-    volumeAttributes:
-      numberOfReplicas: "1"
-      staleReplicaTimeout: "20"
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn
-  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 50Gi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

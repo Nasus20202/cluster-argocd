@@ -6,6 +6,28 @@
       "description": "Version format is {psql_major}.{psql_minor}-{ext_major}.{ext_minor}.{ext_patch} (e.g. 18.1-1.0.0). Regex maps: major=psql_major, minor=psql_minor, patch=ext_major, build=ext_minor, revision=ext_patch. This ensures both psql and extension versions are compared and bare tags (e.g. 18.2) are ignored.",
       "matchPackageNames": ["ghcr.io/tensorchord/cloudnative-vectorchord"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)\\.(?<build>\\d+)\\.(?<revision>\\d+)$"
+    },
+    {
+      "description": "The vchord extension image is built for one PostgreSQL major, so major upgrades of this cluster need both images changed by hand.",
+      "matchFileNames": ["apps/immich/manifests/pg-cluster-19.yaml"],
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "An extension image can need a newer PostgreSQL minor than the one running (1.5.0-18 does not load on 18.6), so check it before merging.",
+      "matchPackageNames": ["ghcr.io/pgsty/cnpg/vchord"],
+      "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Update CNPG extension image references in YAML files",
+      "customType": "regex",
+      "managerFilePatterns": ["/.+\\.ya?ml$/"],
+      "matchStrings": ["reference:\\s*(?<depName>[^\\s:@]+):(?<currentValue>[\\w.-]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"],
+      "autoReplaceStringTemplate": "reference: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+      "datasourceTemplate": "docker"
     }
   ]
 }

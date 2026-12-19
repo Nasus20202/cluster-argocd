@@ -7,5 +7,5 @@ spec:
     - port: metrics
   selector:
     matchLabels:
-      cnpg.io/cluster: immich-postgres
+      cnpg.io/cluster: immich-postgres-19
       cnpg.io/podRole: instance

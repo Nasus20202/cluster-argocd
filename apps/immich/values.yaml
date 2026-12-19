@@ -6,7 +6,6 @@ immich:
 server:
   controllers:
     main:
-      replicas: 0
       strategy: Recreate
       containers:
         main:
@@ -14,7 +13,7 @@ server:
             repository: ghcr.io/immich-app/immich-server
             tag: v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
           env:
-            DB_HOSTNAME: immich-postgres-rw
+            DB_HOSTNAME: immich-postgres-19-rw
             DB_DATABASE_NAME: immich
             DB_USERNAME:
               secretKeyRef:

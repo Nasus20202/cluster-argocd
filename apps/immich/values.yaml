@@ -6,6 +6,7 @@ immich:
 server:
   controllers:
     main:
+      replicas: 0
       strategy: Recreate
       containers:
         main:

@@ -3,11 +3,6 @@
   "extends": ["github>Nasus20202/argocd-renovate"],
   "packageRules": [
     {
-      "description": "Version format is {psql_major}.{psql_minor}-{ext_major}.{ext_minor}.{ext_patch} (e.g. 18.1-1.0.0). Regex maps: major=psql_major, minor=psql_minor, patch=ext_major, build=ext_minor, revision=ext_patch. This ensures both psql and extension versions are compared and bare tags (e.g. 18.2) are ignored.",
-      "matchPackageNames": ["ghcr.io/tensorchord/cloudnative-vectorchord"],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)\\.(?<build>\\d+)\\.(?<revision>\\d+)$"
-    },
-    {
       "description": "The vchord extension image is built for one PostgreSQL major, so major upgrades of this cluster need both images changed by hand.",
       "matchFileNames": ["apps/immich/manifests/pg-cluster-19.yaml"],
       "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],

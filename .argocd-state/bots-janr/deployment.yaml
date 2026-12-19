@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: janr
-          image: ghcr.io/nasus20202/janr:1.359.0@sha256:cef352e8206fe9c0b99c8b27bd9e4407bf11fab6c4c0a56fe9e7c6b30e53abdc
+          image: ghcr.io/nasus20202/janr:1.361.0@sha256:8972e71a2fa17d00a356d3c68178bc17d45676c87902f86f3b94cf4ecbd20f71
           envFrom:
             - configMapRef:
                 name: janr-cm

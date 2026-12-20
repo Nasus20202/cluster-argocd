@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>Nasus20202/argocd-renovate"],
+  "extends": ["github>Nasus20202/renovate:argocd"],
   "packageRules": [
     {
       "description": "The vchord extension image is built for one PostgreSQL major, so major upgrades of this cluster need both images changed by hand.",

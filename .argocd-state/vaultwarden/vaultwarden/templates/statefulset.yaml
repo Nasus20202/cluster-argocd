@@ -7,10 +7,10 @@ metadata:
   namespace: vaultwarden
   labels:
     app.kubernetes.io/component: vaultwarden
-    helm.sh/chart: vaultwarden-0.46.4
+    helm.sh/chart: vaultwarden-0.46.5
     app.kubernetes.io/name: vaultwarden
     app.kubernetes.io/instance: vaultwarden
-    app.kubernetes.io/version: "1.37.5"
+    app.kubernetes.io/version: "1.38.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   serviceName: vaultwarden
@@ -27,12 +27,12 @@ spec:
         app.kubernetes.io/name: vaultwarden
         app.kubernetes.io/instance: vaultwarden
       annotations:
-        checksum/config: 0b61c5f361ccf4c00262302fdccabb1bb97a8a5f
-        checksum/secret: ce65528bf3334f1683fa0055ee1dfb785f05c24a
+        checksum/config: 425c4e42105725417fcfc651bdd89a394aa55b8a
+        checksum/secret: 174d3259797f1ffce81fde56ee8d0e2dc54196b1
     spec:
       
       containers:
-        - image: docker.io/vaultwarden/server:1.37.5-alpine
+        - image: docker.io/vaultwarden/server:1.38.0-alpine
           imagePullPolicy: IfNotPresent
           name: vaultwarden
           envFrom:

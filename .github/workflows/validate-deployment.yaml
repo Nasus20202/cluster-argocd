@@ -10,6 +10,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'renovate/**'
 
 jobs:
   validate-manifests:
@@ -47,6 +48,22 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+
+      - name: Serialize kubeconform schema downloads
+        env:
+          # renovate: datasource=github-releases depName=yannh/kubeconform
+          KUBECONFORM_VERSION: "0.8.0"
+        run: |
+          bin_dir="$RUNNER_TOOL_CACHE/kubeconform/${KUBECONFORM_VERSION}/amd64"
+          mkdir -p "$bin_dir"
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/v${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" | tar xz -C "$bin_dir"
+          mv "$bin_dir/kubeconform" "$bin_dir/kubeconform-real"
+          cat > "$bin_dir/kubeconform" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec "$(dirname "$0")/kubeconform-real" -n 1 "$@"
+          EOF
+          chmod +x "$bin_dir/kubeconform"
 
       - name: Build and validate ArgoCD Manifests
         uses: nasus20202/argocd-validate-action@0cc37a5513a578e691ecf76a0209fa0ccbb38092 # v3.3.1

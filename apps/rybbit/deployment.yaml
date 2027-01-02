@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: clickhouse
-          image: clickhouse/clickhouse-server:26.12.14@sha256:a26299cbd773b278125b46f692609c7472f1f49cb4713d4b6a2e649b9f0a66fa
+          image: clickhouse/clickhouse-server:26.12.15@sha256:bc028de4d3458a6ccf9c244d79fd9fa848a28b7108294ebef60033c5f46c9e68
           ports:
             - name: http
               containerPort: 8123

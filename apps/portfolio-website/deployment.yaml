@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: portfolio-website
-          image: ghcr.io/nasus20202/portfolio-website:2.1130.0@sha256:98a0332d230f1bdff0084566dcf824ccd27488d8c8ea81dbeed6500951b4e723
+          image: ghcr.io/nasus20202/portfolio-website:2.1132.0@sha256:44c99da490b421cdae246f0682886cf8bbc12fe3b16929ce59e32fbd90792019
           ports:
             - name: http
               containerPort: 8080
